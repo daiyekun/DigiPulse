@@ -1,0 +1,22 @@
+<Solution>
+  <Folder Name="/1.Start/">
+    <Project Path="Woo.Digpulse/Woo.DigiPulse.csproj" />
+  </Folder>
+  <Folder Name="/2.Views/">
+    <Project Path="Woo.Digipulse.Views/Woo.DigiPulse.Views.csproj" />
+  </Folder>
+  <Folder Name="/3.viewModels/">
+    <Project Path="Woo.DigiPulse.ViewModels/Woo.DigiPulse.ViewModels.csproj" />
+  </Folder>
+  <Folder Name="/4.Models/">
+    <Project Path="Woo.DigiPulse.Models/Woo.DigiPulse.Models.csproj" />
+  </Folder>
+  <Folder Name="/5.DataAccess/">
+    <Project Path="Woo.DigiPulse.DataAccess/Woo.DigiPulse.DataAccess.csproj" />
+  </Folder>
+  <Folder Name="/6.基础设施/">
+    <Project Path="Woo.DigiPulse.Assets/Woo.DigiPulse.Assets.csproj" />
+    <Project Path="Woo.DigiPulse.Common/Woo.DigiPulse.Common.csproj" />
+    <Project Path="Woo.DigiPulse.Components/Woo.DigiPulse.Components.csproj" />
+  </Folder>
+</Solution>
