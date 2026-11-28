@@ -4,6 +4,6 @@
              xmlns:local="clr-namespace:Woo.Digpulse"
              StartupUri="pack://application:,,,/Woo.DigiPulse.Views;component/MainView.xaml">
     <Application.Resources>
-         
+        <FontFamily x:Key="Iconfont">pack://application:,,,/Woo.DigiPulse.Assets;component/Fonts/iconfont.ttf#iconfont</FontFamily>
     </Application.Resources>
 </Application>

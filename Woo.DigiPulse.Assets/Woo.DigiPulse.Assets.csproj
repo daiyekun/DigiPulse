@@ -8,16 +8,16 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Fonts\iconfont.ttf" />
     <None Remove="Images\logo.png" />
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="Images\logo.png" />
+    <Resource Include="Images\logo.png" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Fonts\" />
-    <Folder Include="Styles\" />
+    <Resource Include="Fonts\iconfont.ttf" />
   </ItemGroup>
 
 </Project>
