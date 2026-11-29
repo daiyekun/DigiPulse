@@ -7,4 +7,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Woo.DigiPulse.Models\Woo.DigiPulse.Models.csproj" />
+  </ItemGroup>
+
 </Project>

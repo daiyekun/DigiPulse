@@ -1,9 +1,9 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using System.Collections;
-using System.Configuration;
-using System.Data;
+using System;
 using System.Windows;
+using Woo.DigiPulse.DataAccess;
 using Woo.DigiPulse.ViewModels;
+using Woo.DigiPulse.Views;
 
 namespace Woo.Digpulse
 {
@@ -13,19 +13,45 @@ namespace Woo.Digpulse
     public partial class App : Application
     {
         public static IServiceProvider ServiceProvider { get; private set; } = null!;
+
         protected override  void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
 
-
             var services = new ServiceCollection();
             ConfigService(services);
             ServiceProvider = services.BuildServiceProvider();
+
+            // 登录窗口是模态窗口，关闭时不能直接退出程序，所以先使用显式退出模式
+            ShutdownMode = ShutdownMode.OnExplicitShutdown;
+
+            // 1. 先显示登录窗口，View 及其 ViewModel 均由 IOC 容器创建
+            var loginView = ServiceProvider.GetRequiredService<LoginView>();
+            if (loginView.ShowDialog() != true)
+            {
+                // 登录未通过（取消或关闭），退出程序
+                Shutdown();
+                return;
+            }
+
+            // 2. 登录成功后显示主窗口
+            var mainView = ServiceProvider.GetRequiredService<MainView>();
+            ShutdownMode = ShutdownMode.OnLastWindowClose;
+            MainWindow = mainView;
+            mainView.Show();
         }
 
         private void ConfigService(ServiceCollection services)
         {
+            // 数据 / 服务层
+            services.AddSingleton<ILoginService, DemoLoginService>();
+
+            // ViewModel 层
             services.AddTransient<LoginViewModel>();
+
+            // View 层
+            services.AddTransient<LoginView>();
+            services.AddTransient<MainView>();
         }
     }
 

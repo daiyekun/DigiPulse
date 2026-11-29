@@ -1,8 +1,7 @@
 ﻿<Application x:Class="Woo.Digpulse.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="clr-namespace:Woo.Digpulse"
-             StartupUri="pack://application:,,,/Woo.DigiPulse.Views;component/MainView.xaml">
+             xmlns:local="clr-namespace:Woo.Digpulse">
     <Application.Resources>
         <FontFamily x:Key="Iconfont">pack://application:,,,/Woo.DigiPulse.Assets;component/Fonts/iconfont.ttf#iconfont</FontFamily>
     </Application.Resources>

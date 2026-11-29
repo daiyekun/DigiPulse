@@ -4,6 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Woo.DigiPulse.Views"
+        xmlns:behaviors="clr-namespace:Woo.DigiPulse.Views.Behaviors"
         mc:Ignorable="d"
         ResizeMode="NoResize" Background="#f1f5fd" WindowStartupLocation="CenterScreen"
         Title="系统登录" Height="520" Width="300">
@@ -190,18 +191,18 @@
 
             <PasswordBox Grid.Row="4" VerticalAlignment="Center" 
                Style="{StaticResource PasswordTextBoxStyle}"
+               behaviors:PasswordBoxBehavior.BindPassword="User.Password"
                />
 
             <Button Grid.Row="6" Content="登录" Height="35" Style="{StaticResource NornalButtonStyle}"
                     Command="{Binding LoginCommand}"
-                    IsEnabled="{Binding !IsLogging}"
-                    CommandParameter="{Binding ElementName=win}" VerticalAlignment="Center"  >
+                    IsDefault="True" VerticalAlignment="Center"  >
                 
             </Button>
 
 
             <TextBlock Grid.Row="7"  Foreground="Red" VerticalAlignment="Center" HorizontalAlignment="Center"
-              TextWrapping="Wrap"/>
+              Text="{Binding FailedMsg}" TextWrapping="Wrap"/>
 
         </Grid>
 

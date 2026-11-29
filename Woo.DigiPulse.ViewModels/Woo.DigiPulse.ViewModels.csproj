@@ -12,6 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Woo.DigiPulse.DataAccess\Woo.DigiPulse.DataAccess.csproj" />
     <ProjectReference Include="..\Woo.DigiPulse.Models\Woo.DigiPulse.Models.csproj" />
   </ItemGroup>
 
