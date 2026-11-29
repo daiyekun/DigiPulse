@@ -1,5 +1,9 @@
 ﻿using System;
+using System.ComponentModel;
 using System.Windows;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Animation;
 using Woo.DigiPulse.ViewModels;
 
 namespace Woo.DigiPulse.Views
@@ -22,7 +26,18 @@ namespace Woo.DigiPulse.Views
             DataContext = _viewModel;
 
             _viewModel.LoginSucceeded += ViewModel_LoginSucceeded;
+            _viewModel.LoginFailed += ViewModel_LoginFailed;
+            _viewModel.PropertyChanged += ViewModel_PropertyChanged;
             Closed += LoginView_Closed;
+        }
+
+        /// <summary>
+        /// 打开窗口后自动聚焦到账号输入框
+        /// </summary>
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            UserNameInput.Focus();
+            Keyboard.Focus(UserNameInput);
         }
 
         /// <summary>
@@ -42,9 +57,41 @@ namespace Woo.DigiPulse.Views
             }
         }
 
+        /// <summary>
+        /// 登录失败：清空密码框（保留账号，方便重新输入）
+        /// </summary>
+        private void ViewModel_LoginFailed(object? sender, EventArgs e)
+        {
+            PasswordInput.Clear();
+        }
+
+        /// <summary>
+        /// 登录中状态变化时，启动 / 停止加载动画
+        /// </summary>
+        private void ViewModel_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName != nameof(LoginViewModel.IsLogging)) return;
+
+            if (_viewModel.IsLogging)
+            {
+                SpinnerTransform.BeginAnimation(
+                    RotateTransform.AngleProperty,
+                    new DoubleAnimation(0, 360, TimeSpan.FromMilliseconds(900))
+                    {
+                        RepeatBehavior = RepeatBehavior.Forever
+                    });
+            }
+            else
+            {
+                SpinnerTransform.BeginAnimation(RotateTransform.AngleProperty, null);
+            }
+        }
+
         private void LoginView_Closed(object? sender, EventArgs e)
         {
             _viewModel.LoginSucceeded -= ViewModel_LoginSucceeded;
+            _viewModel.LoginFailed -= ViewModel_LoginFailed;
+            _viewModel.PropertyChanged -= ViewModel_PropertyChanged;
             Closed -= LoginView_Closed;
         }
 

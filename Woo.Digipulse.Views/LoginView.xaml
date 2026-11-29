@@ -6,218 +6,565 @@
         xmlns:local="clr-namespace:Woo.DigiPulse.Views"
         xmlns:behaviors="clr-namespace:Woo.DigiPulse.Views.Behaviors"
         mc:Ignorable="d"
-        ResizeMode="NoResize" Background="#f1f5fd" WindowStartupLocation="CenterScreen"
-        Title="系统登录" Height="520" Width="300">
+        Title="系统登录" Height="600" Width="400"
+        ResizeMode="NoResize" Background="Transparent" WindowStartupLocation="CenterScreen"
+        FontFamily="Microsoft YaHei UI,Segoe UI" UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display" Loaded="Window_Loaded">
     <WindowChrome.WindowChrome>
-        <WindowChrome GlassFrameThickness="-1"></WindowChrome>
+        <WindowChrome GlassFrameThickness="0" CornerRadius="20" ResizeBorderThickness="0" CaptionHeight="0"
+                      UseAeroCaptionButtons="False" />
     </WindowChrome.WindowChrome>
+
     <Window.Resources>
-        <ResourceDictionary>
-            <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="pack://application:,,,/Woo.DigiPulse.Assets;component/Styles/ButtonStyles.xaml"></ResourceDictionary>
-                <ResourceDictionary>
-                    <Style TargetType="TextBox" x:Key="UserNameTextBoxStyle">
-                        <Setter Property="FontSize" Value="13"></Setter>
-                        <Setter Property="VerticalContentAlignment" Value="Center"></Setter>
-                        <Setter Property="Template">
-                            <Setter.Value>
-                                <ControlTemplate TargetType="TextBox">
+        <!-- 页面底色 -->
+        <LinearGradientBrush x:Key="PageBrush" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FF070B18" Offset="0" />
+            <GradientStop Color="#FF111B3C" Offset="0.55" />
+            <GradientStop Color="#FF0A1226" Offset="1" />
+        </LinearGradientBrush>
 
-                                    <Border BorderBrush="#DDD" BorderThickness="0,0,0,1"
-                        Height="40" SnapsToDevicePixels="True" Name="border">
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="30"></ColumnDefinition>
-                                                <ColumnDefinition></ColumnDefinition>
-                                            </Grid.ColumnDefinitions>
+        <!-- 登录按钮渐变 -->
+        <LinearGradientBrush x:Key="LoginBrush" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FF16A1FF" Offset="0" />
+            <GradientStop Color="#FF01C8FE" Offset="0.5" />
+            <GradientStop Color="#FF7C5CFF" Offset="1" />
+        </LinearGradientBrush>
 
-                                            <TextBlock Text="&#xe6a3;" FontFamily="{StaticResource Iconfont}" VerticalAlignment="Center" HorizontalAlignment="Center" 
-                                   FontSize="15">
-                                                <TextBlock.Foreground>
-                                                    <LinearGradientBrush StartPoint="0,1" EndPoint="1,0">
-                                                        <GradientStop Color="#16a1ff" Offset="0"></GradientStop>
-                                                        <GradientStop Color="#b4fee7" Offset="0.65"></GradientStop>
-                                                        <GradientStop Color="#16a1ff"></GradientStop>
-                                                    </LinearGradientBrush>
-                                                </TextBlock.Foreground>
-                                            </TextBlock>
+        <!-- 科技网格纹理 -->
+        <DrawingBrush x:Key="GridTexture" TileMode="Tile" Viewport="0,0,30,30" ViewportUnits="Absolute">
+            <DrawingBrush.Drawing>
+                <DrawingGroup>
+                    <GeometryDrawing Geometry="M 0,0 L 30,0 M 0,0 L 0,30">
+                        <GeometryDrawing.Pen>
+                            <Pen Brush="#14FFFFFF" Thickness="1" />
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+                </DrawingGroup>
+            </DrawingBrush.Drawing>
+        </DrawingBrush>
 
-                                            <TextBlock Text="请输入工号/手机号码/用户名" Grid.Column="1" VerticalAlignment="Center" 
-                                   Foreground="#DDD" Name="markText" Visibility="Collapsed">
-                                            </TextBlock>
+        <!-- 输入框外观（账号） -->
+        <Style x:Key="InputBoxStyle" TargetType="Border">
+            <Setter Property="Background" Value="#14FFFFFF" />
+            <Setter Property="BorderBrush" Value="#24FFFFFF" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Height" Value="50" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsKeyboardFocused, ElementName=UserNameInput}" Value="True">
+                    <Setter Property="BorderBrush" Value="#FF16A1FF" />
+                    <Setter Property="Background" Value="#1FFFFFFF" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
 
-                                            <ScrollViewer Name="PART_ContentHost" Grid.Column="1"
-                                                          VerticalAlignment="Center"
-                                                          HorizontalScrollBarVisibility="Hidden"
-                                                          VerticalScrollBarVisibility="Hidden"></ScrollViewer>
+        <!-- 输入框外观（密码） -->
+        <Style x:Key="InputBoxStyle2" TargetType="Border">
+            <Setter Property="Background" Value="#14FFFFFF" />
+            <Setter Property="BorderBrush" Value="#24FFFFFF" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Height" Value="50" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsKeyboardFocused, ElementName=PasswordInput}" Value="True">
+                    <Setter Property="BorderBrush" Value="#FF16A1FF" />
+                    <Setter Property="Background" Value="#1FFFFFFF" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
 
-                                        </Grid>
+        <!-- 聚焦光晕基础外观 -->
+        <Style x:Key="GlowStyle" TargetType="Border">
+            <Setter Property="CornerRadius" Value="16" />
+            <Setter Property="BorderBrush" Value="#FF16A1FF" />
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="IsHitTestVisible" Value="False" />
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="Margin" Value="-3" />
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <BlurEffect Radius="10" />
+                </Setter.Value>
+            </Setter>
+        </Style>
 
-                                    </Border>
+        <!-- 登录按钮 -->
+        <Style x:Key="LoginButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="50" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid x:Name="BtnRoot" RenderTransformOrigin="0.5,0.5">
+                            <Grid.RenderTransform>
+                                <ScaleTransform x:Name="BtnScale" ScaleX="1" ScaleY="1" />
+                            </Grid.RenderTransform>
 
-                                    <ControlTemplate.Triggers>
-                                        <Trigger Property="IsMouseOver" Value="True">
-                                            <Setter Property="BorderBrush" TargetName="border" Value="#FF7EB4EA"></Setter>
-                                        </Trigger>
-                                        <Trigger Property="IsKeyboardFocused" Value="True">
-                                            <Setter Property="BorderBrush" TargetName="border" Value="#FF569DE5"></Setter>
-                                        </Trigger>
-                                        <DataTrigger Binding="{Binding Path=Text,RelativeSource={RelativeSource Mode=Self}}" Value="">
-                                            <Setter Property="Visibility" TargetName="markText" Value="Visible"></Setter>
-                                        </DataTrigger>
-                                    </ControlTemplate.Triggers>
+                            <Border x:Name="BtnBg" CornerRadius="14" Background="{StaticResource LoginBrush}">
+                                <Border.Effect>
+                                    <DropShadowEffect Color="#FF16A1FF" BlurRadius="22" ShadowDepth="0" Opacity="0.55" />
+                                </Border.Effect>
+                            </Border>
 
-                                </ControlTemplate>
-                            </Setter.Value>
-                        </Setter>
-                    </Style>
+                            <Border x:Name="BtnGloss" CornerRadius="14" IsHitTestVisible="False">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="#33FFFFFF" Offset="0" />
+                                        <GradientStop Color="#00FFFFFF" Offset="0.6" />
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                            </Border>
 
-                    <Style TargetType="PasswordBox" x:Key="PasswordTextBoxStyle">
-                        <Setter Property="FontSize" Value="13"></Setter>
-                        <Setter Property="VerticalContentAlignment" Value="Center"></Setter>
-                        <Setter Property="Template">
-                            <Setter.Value>
-                                <ControlTemplate TargetType="PasswordBox">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Grid>
 
-                                    <Border BorderBrush="#DDD" BorderThickness="0,0,0,1"
-                Height="40" SnapsToDevicePixels="True" Name="border">
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="30"></ColumnDefinition>
-                                                <ColumnDefinition></ColumnDefinition>
-                                            </Grid.ColumnDefinitions>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="BtnBg" Property="Opacity" Value="0.92" />
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="BtnScale" Storyboard.TargetProperty="ScaleX"
+                                                             To="1.03" Duration="0:0:0.16" />
+                                            <DoubleAnimation Storyboard.TargetName="BtnScale" Storyboard.TargetProperty="ScaleY"
+                                                             To="1.03" Duration="0:0:0.16" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="BtnScale" Storyboard.TargetProperty="ScaleX"
+                                                             To="1" Duration="0:0:0.16" />
+                                            <DoubleAnimation Storyboard.TargetName="BtnScale" Storyboard.TargetProperty="ScaleY"
+                                                             To="1" Duration="0:0:0.16" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="BtnScale" Storyboard.TargetProperty="ScaleX"
+                                                             To="0.97" Duration="0:0:0.08" />
+                                            <DoubleAnimation Storyboard.TargetName="BtnScale" Storyboard.TargetProperty="ScaleY"
+                                                             To="0.97" Duration="0:0:0.08" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="BtnScale" Storyboard.TargetProperty="ScaleX"
+                                                             To="1.03" Duration="0:0:0.1" />
+                                            <DoubleAnimation Storyboard.TargetName="BtnScale" Storyboard.TargetProperty="ScaleY"
+                                                             To="1.03" Duration="0:0:0.1" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="BtnBg" Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
 
-                                            <TextBlock Text="&#xe608;" FontFamily="{StaticResource Iconfont}"  VerticalAlignment="Center" HorizontalAlignment="Center" 
-                           FontSize="15">
-                                                <TextBlock.Foreground>
-                                                    <LinearGradientBrush StartPoint="0,1" EndPoint="1,0">
-                                                        <GradientStop Color="#16a1ff" Offset="0"></GradientStop>
-                                                        <GradientStop Color="#b4fee7" Offset="0.65"></GradientStop>
-                                                        <GradientStop Color="#16a1ff"></GradientStop>
-                                                    </LinearGradientBrush>
-                                                </TextBlock.Foreground>
-                                            </TextBlock>
-
-                                            <TextBlock Text="请输入密码" Grid.Column="1" VerticalAlignment="Center" 
-                           Foreground="#DDD" Name="markText" Visibility="Collapsed">
-                                            </TextBlock>
-
-                                            <ScrollViewer Name="PART_ContentHost" Grid.Column="1"
-                                                          VerticalAlignment="Center"
-                                                          HorizontalScrollBarVisibility="Hidden"
-                                                          VerticalScrollBarVisibility="Hidden"></ScrollViewer>
-
-                                        </Grid>
-
-                                    </Border>
-
-                                    <ControlTemplate.Triggers>
-                                        <Trigger Property="IsMouseOver" Value="True">
-                                            <Setter Property="BorderBrush" TargetName="border" Value="#FF7EB4EA"></Setter>
-                                        </Trigger>
-                                        <Trigger Property="IsKeyboardFocused" Value="True">
-                                            <Setter Property="BorderBrush" TargetName="border" Value="#FF569DE5"></Setter>
-                                        </Trigger>
-                                        <DataTrigger Binding="{Binding Path=User.Password}" Value="">
-                                            <Setter Property="Visibility" TargetName="markText" Value="Visible"></Setter>
-                                        </DataTrigger>
-                                    </ControlTemplate.Triggers>
-
-                                </ControlTemplate>
-                            </Setter.Value>
-                        </Setter>
-                    </Style>
-                </ResourceDictionary>
-            </ResourceDictionary.MergedDictionaries>
-        </ResourceDictionary>
-        
-        
+        <!-- 关闭按钮 -->
+        <Style x:Key="CloseButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="30" />
+            <Setter Property="Height" Value="30" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="CloseBg" CornerRadius="15" Background="#14FFFFFF">
+                            <TextBlock x:Name="CloseIcon" Text="&#xe611;" FontFamily="{StaticResource Iconfont}"
+                                       FontSize="13" Foreground="#99FFFFFF" HorizontalAlignment="Center"
+                                       VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="CloseBg" Property="Background" Value="#33FFFFFF" />
+                                <Setter TargetName="CloseIcon" Property="Foreground" Value="#FFFFFFFF" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </Window.Resources>
 
     <Grid ClipToBounds="True">
-        <Ellipse Width="400" Height="400" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,-200,-200,0">
-            <Ellipse.Fill>
-                <RadialGradientBrush>
-                    <GradientStop Color="#c2e0fa" Offset="0"></GradientStop>
-                    <GradientStop Color="#f1f5fd" Offset="1"></GradientStop>
-                </RadialGradientBrush>
-            </Ellipse.Fill>
-        </Ellipse>
+        <!-- ================= 背景层 ================= -->
+        <Grid>
+            <Border Background="{StaticResource PageBrush}" CornerRadius="20" />
 
-        <Ellipse Width="400" Height="400" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="-180,-180,0,0">
-            <Ellipse.Fill>
-                <RadialGradientBrush >
-                    <GradientStop Color="#b4fee7" Offset="0"></GradientStop>
-                    <GradientStop Color="Transparent" Offset="1"></GradientStop>
-                </RadialGradientBrush>
-            </Ellipse.Fill>
-        </Ellipse>
+            <Rectangle Fill="{StaticResource GridTexture}" Opacity="0.5" />
 
-        <Grid Margin="35,0">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="40"/>
-                <RowDefinition Height="1.8*"/>
-                <RowDefinition />
-                <RowDefinition Height="auto"/>
-                <RowDefinition Height="auto"/>
-                <RowDefinition Height="20"/>
-                <RowDefinition Height="auto"/>
-                <RowDefinition />
-            </Grid.RowDefinitions>
+            <!-- 蓝色光斑 -->
+            <Ellipse x:Name="BlobOne" Width="460" Height="460" HorizontalAlignment="Left" VerticalAlignment="Top"
+                     Margin="-160,-180,0,0" Opacity="0.55">
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#CC16A1FF" Offset="0" />
+                        <GradientStop Color="#0016A1FF" Offset="1" />
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+                <Ellipse.RenderTransform>
+                    <TranslateTransform x:Name="BlobOneTransform" />
+                </Ellipse.RenderTransform>
+                <Ellipse.Triggers>
+                    <EventTrigger RoutedEvent="Loaded">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetName="BlobOneTransform" Storyboard.TargetProperty="X"
+                                                 From="0" To="70" Duration="0:0:9" AutoReverse="True"
+                                                 RepeatBehavior="Forever" />
+                                <DoubleAnimation Storyboard.TargetName="BlobOneTransform" Storyboard.TargetProperty="Y"
+                                                 From="0" To="45" Duration="0:0:13" AutoReverse="True"
+                                                 RepeatBehavior="Forever" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </Ellipse.Triggers>
+            </Ellipse>
 
-            <Image Width="100" Source="pack://application:,,,/Woo.DigiPulse.Assets;component/Images/logo.png" Grid.Row="1">
-                <Image.OpacityMask>
-                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                        <GradientStop Color="Black" Offset="0"></GradientStop>
-                        <GradientStop Color="#55000000" Offset="0.5"></GradientStop>
-                        <GradientStop Color="#05000000" Offset="1"></GradientStop>
-                    </LinearGradientBrush>
-                </Image.OpacityMask>
-            </Image>
+            <!-- 紫色光斑 -->
+            <Ellipse x:Name="BlobTwo" Width="420" Height="420" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                     Margin="0,0,-170,-150" Opacity="0.5">
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#CC7C5CFF" Offset="0" />
+                        <GradientStop Color="#007C5CFF" Offset="1" />
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+                <Ellipse.RenderTransform>
+                    <TranslateTransform x:Name="BlobTwoTransform" />
+                </Ellipse.RenderTransform>
+                <Ellipse.Triggers>
+                    <EventTrigger RoutedEvent="Loaded">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetName="BlobTwoTransform" Storyboard.TargetProperty="X"
+                                                 From="0" To="-60" Duration="0:0:11" AutoReverse="True"
+                                                 RepeatBehavior="Forever" />
+                                <DoubleAnimation Storyboard.TargetName="BlobTwoTransform" Storyboard.TargetProperty="Y"
+                                                 From="0" To="-40" Duration="0:0:15" AutoReverse="True"
+                                                 RepeatBehavior="Forever" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </Ellipse.Triggers>
+            </Ellipse>
 
-            <TextBlock Text="空气压缩数字化监控平台" Grid.Row="2"  HorizontalAlignment="Center" VerticalAlignment="Top"
-                       FontFamily="YouYuan" FontSize="17" Margin="0,10,0,0"  SnapsToDevicePixels="True">
-                <TextBlock.Foreground>
-                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                        <GradientStop Color="#16a1ff" Offset="0"></GradientStop>
-                        <GradientStop Color="Goldenrod" Offset="0.75"></GradientStop>
-                        <GradientStop Color="#16a1ff" Offset="1"></GradientStop>
-                    </LinearGradientBrush>
-                </TextBlock.Foreground>
-                <TextBlock.Effect>
-                    <DropShadowEffect Color="#DDD" ShadowDepth="0" BlurRadius="10" Direction="0" Opacity="0.2"></DropShadowEffect>
-                </TextBlock.Effect>
-                <TextBlock.LayoutTransform>
-                    <ScaleTransform ScaleX="1.2"/>
-                </TextBlock.LayoutTransform>
-            </TextBlock>
-
-            <TextBox Grid.Row="3" VerticalAlignment="Center" 
-               Style="{StaticResource UserNameTextBoxStyle}"
-               Text="{Binding User.UserName,UpdateSourceTrigger=PropertyChanged}">
-            </TextBox>
-
-            <PasswordBox Grid.Row="4" VerticalAlignment="Center" 
-               Style="{StaticResource PasswordTextBoxStyle}"
-               behaviors:PasswordBoxBehavior.BindPassword="User.Password"
-               />
-
-            <Button Grid.Row="6" Content="登录" Height="35" Style="{StaticResource NornalButtonStyle}"
-                    Command="{Binding LoginCommand}"
-                    IsDefault="True" VerticalAlignment="Center"  >
-                
-            </Button>
-
-
-            <TextBlock Grid.Row="7"  Foreground="Red" VerticalAlignment="Center" HorizontalAlignment="Center"
-              Text="{Binding FailedMsg}" TextWrapping="Wrap"/>
-
+            <!-- 青色光斑 -->
+            <Ellipse x:Name="BlobThree" Width="300" Height="300" HorizontalAlignment="Right" VerticalAlignment="Top"
+                     Margin="0,-90,-90,0" Opacity="0.35">
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#CC01C8FE" Offset="0" />
+                        <GradientStop Color="#0001C8FE" Offset="1" />
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+                <Ellipse.RenderTransform>
+                    <TranslateTransform x:Name="BlobThreeTransform" />
+                </Ellipse.RenderTransform>
+                <Ellipse.Triggers>
+                    <EventTrigger RoutedEvent="Loaded">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetName="BlobThreeTransform" Storyboard.TargetProperty="Y"
+                                                 From="0" To="60" Duration="0:0:10" AutoReverse="True"
+                                                 RepeatBehavior="Forever" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </Ellipse.Triggers>
+            </Ellipse>
         </Grid>
 
-        <Button Content="&#xe611;" FontFamily="{StaticResource Iconfont}"
-                VerticalAlignment="Top" HorizontalAlignment="Right"
-                Style="{StaticResource WindowControlButtonStyle}" Width="40" Height="30" FontSize="14" Margin="0,0,5,0"
-                WindowChrome.IsHitTestVisibleInChrome="True" Click="Button_Click"></Button>
+        <!-- ================= 登录卡片 ================= -->
+        <Border x:Name="Card" Width="336" VerticalAlignment="Center" CornerRadius="20" Padding="24,0,24,22"
+                Background="#0FFFFFFF" BorderBrush="#26FFFFFF" BorderThickness="1">
+            <Border.Effect>
+                <DropShadowEffect Color="#FF000814" BlurRadius="46" ShadowDepth="0" Opacity="0.75" />
+            </Border.Effect>
+            <Border.RenderTransform>
+                <TranslateTransform x:Name="CardTransform" />
+            </Border.RenderTransform>
+            <Border.Triggers>
+                <EventTrigger RoutedEvent="Loaded">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="CardTransform" Storyboard.TargetProperty="Y"
+                                             From="34" To="0" Duration="0:0:0.55">
+                                <DoubleAnimation.EasingFunction>
+                                    <CubicEase EasingMode="EaseOut" />
+                                </DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                            <DoubleAnimation Storyboard.TargetName="Card" Storyboard.TargetProperty="Opacity"
+                                             From="0" To="1" Duration="0:0:0.55" />
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </Border.Triggers>
 
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Logo -->
+                <Grid Grid.Row="0" Width="92" Height="92" HorizontalAlignment="Center" Margin="0,26,0,0">
+                    <Ellipse Fill="#1AFFFFFF" />
+                    <Ellipse Stroke="#33FFFFFF" StrokeThickness="1" />
+                    <Ellipse Stroke="#6616A1FF" StrokeThickness="2">
+                        <Ellipse.Effect>
+                            <BlurEffect Radius="7" />
+                        </Ellipse.Effect>
+                    </Ellipse>
+                    <Image Width="76" Height="76"
+                           Source="pack://application:,,,/Woo.DigiPulse.Assets;component/Images/logo.png">
+                        <Image.Clip>
+                            <EllipseGeometry Center="38,38" RadiusX="38" RadiusY="38" />
+                        </Image.Clip>
+                    </Image>
+                </Grid>
+
+                <!-- 标题 -->
+                <TextBlock Grid.Row="1" Text="空气压缩数字化监控平台" HorizontalAlignment="Center" Margin="0,16,0,0"
+                           FontSize="18" FontWeight="Bold" Foreground="#FFFFFFFF">
+                    <TextBlock.Effect>
+                        <DropShadowEffect Color="#FF16A1FF" BlurRadius="14" ShadowDepth="0" Opacity="0.55" />
+                    </TextBlock.Effect>
+                </TextBlock>
+
+                <TextBlock Grid.Row="2" Text="WELCOME BACK · 请登录以继续" HorizontalAlignment="Center" Margin="0,7,0,0"
+                           FontSize="11.5" Foreground="#7AFFFFFF" />
+
+                <!-- 账号 -->
+                <TextBlock Grid.Row="3" Text="账号" Margin="6,24,0,0" FontSize="12" Foreground="#8CFFFFFF" />
+
+                <Grid Grid.Row="4" Margin="0,8,0,0">
+                    <Border x:Name="UserGlow">
+                        <Border.Style>
+                            <Style TargetType="Border" BasedOn="{StaticResource GlowStyle}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsKeyboardFocused, ElementName=UserNameInput}" Value="True">
+                                        <DataTrigger.EnterActions>
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0.85"
+                                                                     Duration="0:0:0.25" />
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </DataTrigger.EnterActions>
+                                        <DataTrigger.ExitActions>
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0"
+                                                                     Duration="0:0:0.25" />
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </DataTrigger.ExitActions>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                    </Border>
+
+                    <Border Style="{StaticResource InputBoxStyle}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="46" />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Text="&#xe6a3;" FontFamily="{StaticResource Iconfont}" FontSize="16"
+                                       Foreground="#8CFFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" />
+
+                            <TextBlock Grid.Column="1" Text="请输入工号 / 手机号 / 用户名" Foreground="#59FFFFFF"
+                                       FontSize="13.5" VerticalAlignment="Center" IsHitTestVisible="False">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Text, ElementName=UserNameInput}" Value="">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+
+                            <TextBox x:Name="UserNameInput" Grid.Column="1"
+                                     Text="{Binding User.UserName, UpdateSourceTrigger=PropertyChanged}"
+                                     Background="Transparent" BorderThickness="0" Foreground="#FFFFFFFF"
+                                     CaretBrush="#FF16A1FF" FontSize="13.5" Padding="0,0,12,0"
+                                     VerticalContentAlignment="Center" FocusVisualStyle="{x:Null}" />
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <!-- 密码 -->
+                <TextBlock Grid.Row="5" Text="密码" Margin="6,18,0,0" FontSize="12" Foreground="#8CFFFFFF" />
+
+                <Grid Grid.Row="6" Margin="0,8,0,0">
+                    <Border x:Name="PwdGlow">
+                        <Border.Style>
+                            <Style TargetType="Border" BasedOn="{StaticResource GlowStyle}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsKeyboardFocused, ElementName=PasswordInput}" Value="True">
+                                        <DataTrigger.EnterActions>
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0.85"
+                                                                     Duration="0:0:0.25" />
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </DataTrigger.EnterActions>
+                                        <DataTrigger.ExitActions>
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0"
+                                                                     Duration="0:0:0.25" />
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </DataTrigger.ExitActions>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                    </Border>
+
+                    <Border Style="{StaticResource InputBoxStyle2}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="46" />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Text="&#xe608;" FontFamily="{StaticResource Iconfont}" FontSize="16"
+                                       Foreground="#8CFFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" />
+
+                            <TextBlock Grid.Column="1" Text="请输入密码" Foreground="#59FFFFFF" FontSize="13.5"
+                                       VerticalAlignment="Center" IsHitTestVisible="False">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding (behaviors:PasswordBoxBehavior.HasPassword), ElementName=PasswordInput}" Value="True">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+
+                            <PasswordBox x:Name="PasswordInput" Grid.Column="1" PasswordChar="●"
+                                         behaviors:PasswordBoxBehavior.BindPassword="User.Password"
+                                         Background="Transparent" BorderThickness="0" Foreground="#FFFFFFFF"
+                                         CaretBrush="#FF16A1FF" FontSize="13.5" Padding="0,0,12,0"
+                                         VerticalContentAlignment="Center" FocusVisualStyle="{x:Null}" />
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <!-- 错误提示 -->
+                <Border Grid.Row="7" CornerRadius="10" Background="#26FF5A78" Padding="12,8" Margin="0,14,0,0">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Visibility" Value="Visible" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding FailedMsg}" Value="">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Border Width="16" Height="16" CornerRadius="8" BorderBrush="#FFFF7A93" BorderThickness="1"
+                                VerticalAlignment="Center">
+                            <TextBlock Text="!" Foreground="#FFFF7A93" FontSize="11" FontWeight="Bold"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock Text="{Binding FailedMsg}" Foreground="#FFFFC2CE" FontSize="12.5"
+                                   VerticalAlignment="Center" Margin="8,0,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <!-- 登录按钮 -->
+                <Button Grid.Row="8" Style="{StaticResource LoginButtonStyle}" Command="{Binding LoginCommand}"
+                        IsDefault="True" Margin="0,18,0,0">
+                    <Grid>
+                        <!-- 空闲状态 -->
+                        <StackPanel x:Name="IdleContent" Orientation="Horizontal" HorizontalAlignment="Center"
+                                    VerticalAlignment="Center">
+                            <StackPanel.Style>
+                                <Style TargetType="StackPanel">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsLogging}" Value="True">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </StackPanel.Style>
+                            <TextBlock Text="登 录" Foreground="#FFFFFFFF" FontSize="15" FontWeight="Bold"
+                                       VerticalAlignment="Center" />
+                            <TextBlock Text="→" Foreground="#DDFFFFFF" FontSize="15" VerticalAlignment="Center"
+                                       Margin="10,0,0,0" />
+                        </StackPanel>
+
+                        <!-- 加载状态 -->
+                        <StackPanel x:Name="BusyContent" Orientation="Horizontal" HorizontalAlignment="Center"
+                                    VerticalAlignment="Center">
+                            <StackPanel.Style>
+                                <Style TargetType="StackPanel">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsLogging}" Value="True">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </StackPanel.Style>
+                            <Ellipse Width="15" Height="15" Stroke="#FFFFFFFF" StrokeThickness="2"
+                                     RenderTransformOrigin="0.5,0.5" VerticalAlignment="Center">
+                                <Ellipse.RenderTransform>
+                                    <RotateTransform x:Name="SpinnerTransform" />
+                                </Ellipse.RenderTransform>
+                            </Ellipse>
+                            <TextBlock Text="登录中..." Foreground="#FFFFFFFF" FontSize="14" FontWeight="Bold"
+                                       VerticalAlignment="Center" Margin="10,0,0,0" />
+                        </StackPanel>
+                    </Grid>
+                </Button>
+
+                <!-- 底部提示 -->
+                <TextBlock Grid.Row="9" Text="演示账号：admin / 123456" HorizontalAlignment="Center" Margin="0,18,0,0"
+                           FontSize="11" Foreground="#59FFFFFF" />
+            </Grid>
+        </Border>
+
+        <!-- 关闭按钮 -->
+        <Button Content="" Style="{StaticResource CloseButtonStyle}" HorizontalAlignment="Right"
+                VerticalAlignment="Top" Margin="0,16,16,0" WindowChrome.IsHitTestVisibleInChrome="True"
+                Click="Button_Click" />
     </Grid>
 </Window>

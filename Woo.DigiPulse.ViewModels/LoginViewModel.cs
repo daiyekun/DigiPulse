@@ -50,6 +50,11 @@ namespace Woo.DigiPulse.ViewModels
         public event EventHandler? LoginSucceeded;
 
         /// <summary>
+        /// 登录失败后触发。视图收到该事件后可清空密码框等界面处理。
+        /// </summary>
+        public event EventHandler? LoginFailed;
+
+        /// <summary>
         /// 登录命令
         /// </summary>
         [RelayCommand(CanExecute = nameof(CanLogin))]
@@ -69,8 +74,8 @@ namespace Woo.DigiPulse.ViewModels
                 else
                 {
                     FailedMsg = result.Message;
-                    // 登录失败清空密码，保留账号，方便重新输入
-                    User.Password = string.Empty;
+                    // 密码框由视图自行清空（PasswordBox 需要用 Clear() 保证内部状态同步）
+                    LoginFailed?.Invoke(this, EventArgs.Empty);
                 }
             }
             catch (OperationCanceledException)

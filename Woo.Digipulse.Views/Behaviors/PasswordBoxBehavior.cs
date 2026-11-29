@@ -7,7 +7,12 @@ namespace Woo.DigiPulse.Views.Behaviors
     /// <summary>
     /// PasswordBox 密码双向绑定行为。
     /// PasswordBox.Password 是普通 CLR 属性（不是依赖属性），无法直接参与绑定，
-    /// 该行为借助一个附加依赖属性作为中转，配合 PasswordChanged 事件实现双向同步。
+    /// 该行为借助一个附加依赖属性作为中转，配合 PasswordChanged 事件实现同步。
+    ///
+    /// 注意：密码只做「界面 -&gt; 数据源」的单向同步。
+    /// WPF 的 PasswordBox 一旦被程序化写 Password 属性（如 Password = "" / Clear()），
+    /// 内部遮蔽会失效，密码会以明文显示，因此这里不回写 PasswordBox.Password。
+    ///
     /// 用法：behaviors:PasswordBoxBehavior.BindPassword="User.Password"
     /// </summary>
     public static class PasswordBoxBehavior
@@ -20,7 +25,7 @@ namespace Woo.DigiPulse.Views.Behaviors
                 "Password",
                 typeof(string),
                 typeof(PasswordBoxBehavior),
-                new PropertyMetadata(string.Empty, OnPasswordChanged));
+                new PropertyMetadata(string.Empty));
 
         /// <summary>
         /// 需要绑定的属性路径
@@ -32,6 +37,23 @@ namespace Woo.DigiPulse.Views.Behaviors
                 typeof(PasswordBoxBehavior),
                 new PropertyMetadata(string.Empty, OnBindPasswordChanged));
 
+        /// <summary>
+        /// 是否有输入内容。
+        /// PasswordBox.Password 不是依赖属性，无法直接绑定，
+        /// 这里用一个附加属性把「有无密码」暴露出来，供占位文字等界面元素绑定。
+        /// （由行为内部维护，外部只需读取）
+        /// </summary>
+        public static readonly DependencyProperty HasPasswordProperty =
+            DependencyProperty.RegisterAttached(
+                "HasPassword",
+                typeof(bool),
+                typeof(PasswordBoxBehavior),
+                new PropertyMetadata(false));
+
+        public static bool GetHasPassword(DependencyObject obj) => (bool)obj.GetValue(HasPasswordProperty);
+
+        private static void SetHasPassword(DependencyObject obj, bool value) => obj.SetValue(HasPasswordProperty, value);
+
         public static string GetPassword(DependencyObject obj) => (string)obj.GetValue(PasswordProperty);
 
         public static void SetPassword(DependencyObject obj, string value) => obj.SetValue(PasswordProperty, value);
@@ -39,20 +61,6 @@ namespace Woo.DigiPulse.Views.Behaviors
         public static string GetBindPassword(DependencyObject obj) => (string)obj.GetValue(BindPasswordProperty);
 
         public static void SetBindPassword(DependencyObject obj, string value) => obj.SetValue(BindPasswordProperty, value);
-
-        /// <summary>
-        /// 数据源 -> PasswordBox
-        /// </summary>
-        private static void OnPasswordChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
-        {
-            if (d is not PasswordBox passwordBox) return;
-
-            string newValue = e.NewValue as string ?? string.Empty;
-            if (!string.Equals(passwordBox.Password, newValue, System.StringComparison.Ordinal))
-            {
-                passwordBox.Password = newValue;
-            }
-        }
 
         /// <summary>
         /// 建立与数据源的绑定
@@ -74,8 +82,11 @@ namespace Woo.DigiPulse.Views.Behaviors
                 };
                 BindingOperations.SetBinding(passwordBox, PasswordProperty, binding);
 
-                // PasswordBox -> 数据源
+                // 界面 -> 数据源
                 passwordBox.PasswordChanged += PasswordBox_PasswordChanged;
+
+                // 同步一次初始状态
+                SetHasPassword(passwordBox, !string.IsNullOrEmpty(passwordBox.Password));
             }
         }
 
@@ -85,6 +96,9 @@ namespace Woo.DigiPulse.Views.Behaviors
 
             // SetCurrentValue 不会破坏已有绑定
             passwordBox.SetCurrentValue(PasswordProperty, passwordBox.Password);
+
+            // 通知界面：是否已有输入（用于控制占位文字显隐）
+            SetHasPassword(passwordBox, !string.IsNullOrEmpty(passwordBox.Password));
         }
     }
 }
