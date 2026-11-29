@@ -18,6 +18,7 @@
                 <ResourceDictionary>
                     <Style TargetType="TextBox" x:Key="UserNameTextBoxStyle">
                         <Setter Property="FontSize" Value="13"></Setter>
+                        <Setter Property="VerticalContentAlignment" Value="Center"></Setter>
                         <Setter Property="Template">
                             <Setter.Value>
                                 <ControlTemplate TargetType="TextBox">
@@ -45,7 +46,10 @@
                                    Foreground="#DDD" Name="markText" Visibility="Collapsed">
                                             </TextBlock>
 
-                                            <ScrollViewer Name="PART_ContentHost" Grid.Column="1"></ScrollViewer>
+                                            <ScrollViewer Name="PART_ContentHost" Grid.Column="1"
+                                                          VerticalAlignment="Center"
+                                                          HorizontalScrollBarVisibility="Hidden"
+                                                          VerticalScrollBarVisibility="Hidden"></ScrollViewer>
 
                                         </Grid>
 
@@ -70,6 +74,7 @@
 
                     <Style TargetType="PasswordBox" x:Key="PasswordTextBoxStyle">
                         <Setter Property="FontSize" Value="13"></Setter>
+                        <Setter Property="VerticalContentAlignment" Value="Center"></Setter>
                         <Setter Property="Template">
                             <Setter.Value>
                                 <ControlTemplate TargetType="PasswordBox">
@@ -97,7 +102,10 @@
                            Foreground="#DDD" Name="markText" Visibility="Collapsed">
                                             </TextBlock>
 
-                                            <ScrollViewer Name="PART_ContentHost" Grid.Column="1"></ScrollViewer>
+                                            <ScrollViewer Name="PART_ContentHost" Grid.Column="1"
+                                                          VerticalAlignment="Center"
+                                                          HorizontalScrollBarVisibility="Hidden"
+                                                          VerticalScrollBarVisibility="Hidden"></ScrollViewer>
 
                                         </Grid>
 
