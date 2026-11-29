@@ -193,7 +193,9 @@
                />
 
             <Button Grid.Row="6" Content="登录" Height="35" Style="{StaticResource NornalButtonStyle}"
-                    Command="{Binding LoginCommand}" CommandParameter="{Binding ElementName=win}" VerticalAlignment="Center"  >
+                    Command="{Binding LoginCommand}"
+                    IsEnabled="{Binding !IsLogging}"
+                    CommandParameter="{Binding ElementName=win}" VerticalAlignment="Center"  >
                 
             </Button>
 

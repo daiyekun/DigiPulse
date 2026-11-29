@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Woo.DigiPulse.Assets\Woo.DigiPulse.Assets.csproj" />
+    <ProjectReference Include="..\Woo.DigiPulse.ViewModels\Woo.DigiPulse.ViewModels.csproj" />
   </ItemGroup>
 
 </Project>
