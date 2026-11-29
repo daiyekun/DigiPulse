@@ -21,5 +21,11 @@ namespace Woo.DigiPulse.Views
         {
             InitializeComponent();
         }
+
+        //因为简单，没有数据对接就采用这种方式
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            this.Close();
+        }
     }
 }
