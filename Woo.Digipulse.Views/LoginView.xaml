@@ -11,109 +11,117 @@
         <WindowChrome GlassFrameThickness="-1"></WindowChrome>
     </WindowChrome.WindowChrome>
     <Window.Resources>
-        <Style TargetType="TextBox" x:Key="UserNameTextBoxStyle">
-            <Setter Property="FontSize" Value="13"></Setter>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="TextBox">
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/Woo.DigiPulse.Assets;component/Styles/ButtonStyles.xaml"></ResourceDictionary>
+                <ResourceDictionary>
+                    <Style TargetType="TextBox" x:Key="UserNameTextBoxStyle">
+                        <Setter Property="FontSize" Value="13"></Setter>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="TextBox">
 
-                        <Border BorderBrush="#DDD" BorderThickness="0,0,0,1"
-                                Height="40" SnapsToDevicePixels="True" Name="border">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="30"></ColumnDefinition>
-                                    <ColumnDefinition></ColumnDefinition>
-                                </Grid.ColumnDefinitions>
-
-                                <TextBlock Text="&#xe6a3;" FontFamily="{StaticResource Iconfont}" VerticalAlignment="Center" HorizontalAlignment="Center" 
-                                           FontSize="15">
-                                    <TextBlock.Foreground>
-                                        <LinearGradientBrush StartPoint="0,1" EndPoint="1,0">
-                                            <GradientStop Color="#16a1ff" Offset="0"></GradientStop>
-                                            <GradientStop Color="#b4fee7" Offset="0.65"></GradientStop>
-                                            <GradientStop Color="#16a1ff"></GradientStop>
-                                        </LinearGradientBrush>
-                                    </TextBlock.Foreground>
-                                </TextBlock>
-
-                                <TextBlock Text="请输入工号/手机号码/用户名" Grid.Column="1" VerticalAlignment="Center" 
-                                           Foreground="#DDD" Name="markText" Visibility="Collapsed">
-                                </TextBlock>
-
-                                <ScrollViewer Name="PART_ContentHost" Grid.Column="1"></ScrollViewer>
-
-                            </Grid>
-
-                        </Border>
-
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="BorderBrush" TargetName="border" Value="#FF7EB4EA"></Setter>
-                            </Trigger>
-                            <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter Property="BorderBrush" TargetName="border" Value="#FF569DE5"></Setter>
-                            </Trigger>
-                            <DataTrigger Binding="{Binding Path=Text,RelativeSource={RelativeSource Mode=Self}}" Value="">
-                                <Setter Property="Visibility" TargetName="markText" Value="Visible"></Setter>
-                            </DataTrigger>
-                        </ControlTemplate.Triggers>
-
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <Style TargetType="PasswordBox" x:Key="PasswordTextBoxStyle">
-            <Setter Property="FontSize" Value="13"></Setter>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="PasswordBox">
-
-                        <Border BorderBrush="#DDD" BorderThickness="0,0,0,1"
+                                    <Border BorderBrush="#DDD" BorderThickness="0,0,0,1"
                         Height="40" SnapsToDevicePixels="True" Name="border">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="30"></ColumnDefinition>
-                                    <ColumnDefinition></ColumnDefinition>
-                                </Grid.ColumnDefinitions>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="30"></ColumnDefinition>
+                                                <ColumnDefinition></ColumnDefinition>
+                                            </Grid.ColumnDefinitions>
 
-                                <TextBlock Text="&#xe6a3;" FontFamily="{StaticResource Iconfont}" VerticalAlignment="Center" HorizontalAlignment="Center" 
+                                            <TextBlock Text="&#xe6a3;" FontFamily="{StaticResource Iconfont}" VerticalAlignment="Center" HorizontalAlignment="Center" 
                                    FontSize="15">
-                                    <TextBlock.Foreground>
-                                        <LinearGradientBrush StartPoint="0,1" EndPoint="1,0">
-                                            <GradientStop Color="#16a1ff" Offset="0"></GradientStop>
-                                            <GradientStop Color="#b4fee7" Offset="0.65"></GradientStop>
-                                            <GradientStop Color="#16a1ff"></GradientStop>
-                                        </LinearGradientBrush>
-                                    </TextBlock.Foreground>
-                                </TextBlock>
+                                                <TextBlock.Foreground>
+                                                    <LinearGradientBrush StartPoint="0,1" EndPoint="1,0">
+                                                        <GradientStop Color="#16a1ff" Offset="0"></GradientStop>
+                                                        <GradientStop Color="#b4fee7" Offset="0.65"></GradientStop>
+                                                        <GradientStop Color="#16a1ff"></GradientStop>
+                                                    </LinearGradientBrush>
+                                                </TextBlock.Foreground>
+                                            </TextBlock>
 
-                                <TextBlock Text="请输入密码" Grid.Column="1" VerticalAlignment="Center" 
+                                            <TextBlock Text="请输入工号/手机号码/用户名" Grid.Column="1" VerticalAlignment="Center" 
                                    Foreground="#DDD" Name="markText" Visibility="Collapsed">
-                                </TextBlock>
+                                            </TextBlock>
 
-                                <ScrollViewer Name="PART_ContentHost" Grid.Column="1"></ScrollViewer>
+                                            <ScrollViewer Name="PART_ContentHost" Grid.Column="1"></ScrollViewer>
 
-                            </Grid>
+                                        </Grid>
 
-                        </Border>
+                                    </Border>
 
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="BorderBrush" TargetName="border" Value="#FF7EB4EA"></Setter>
-                            </Trigger>
-                            <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter Property="BorderBrush" TargetName="border" Value="#FF569DE5"></Setter>
-                            </Trigger>
-                            <DataTrigger Binding="{Binding Path=User.Password}" Value="">
-                                <Setter Property="Visibility" TargetName="markText" Value="Visible"></Setter>
-                            </DataTrigger>
-                        </ControlTemplate.Triggers>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="BorderBrush" TargetName="border" Value="#FF7EB4EA"></Setter>
+                                        </Trigger>
+                                        <Trigger Property="IsKeyboardFocused" Value="True">
+                                            <Setter Property="BorderBrush" TargetName="border" Value="#FF569DE5"></Setter>
+                                        </Trigger>
+                                        <DataTrigger Binding="{Binding Path=Text,RelativeSource={RelativeSource Mode=Self}}" Value="">
+                                            <Setter Property="Visibility" TargetName="markText" Value="Visible"></Setter>
+                                        </DataTrigger>
+                                    </ControlTemplate.Triggers>
 
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+
+                    <Style TargetType="PasswordBox" x:Key="PasswordTextBoxStyle">
+                        <Setter Property="FontSize" Value="13"></Setter>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="PasswordBox">
+
+                                    <Border BorderBrush="#DDD" BorderThickness="0,0,0,1"
+                Height="40" SnapsToDevicePixels="True" Name="border">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="30"></ColumnDefinition>
+                                                <ColumnDefinition></ColumnDefinition>
+                                            </Grid.ColumnDefinitions>
+
+                                            <TextBlock Text="&#xe6a3;" FontFamily="{StaticResource Iconfont}" VerticalAlignment="Center" HorizontalAlignment="Center" 
+                           FontSize="15">
+                                                <TextBlock.Foreground>
+                                                    <LinearGradientBrush StartPoint="0,1" EndPoint="1,0">
+                                                        <GradientStop Color="#16a1ff" Offset="0"></GradientStop>
+                                                        <GradientStop Color="#b4fee7" Offset="0.65"></GradientStop>
+                                                        <GradientStop Color="#16a1ff"></GradientStop>
+                                                    </LinearGradientBrush>
+                                                </TextBlock.Foreground>
+                                            </TextBlock>
+
+                                            <TextBlock Text="请输入密码" Grid.Column="1" VerticalAlignment="Center" 
+                           Foreground="#DDD" Name="markText" Visibility="Collapsed">
+                                            </TextBlock>
+
+                                            <ScrollViewer Name="PART_ContentHost" Grid.Column="1"></ScrollViewer>
+
+                                        </Grid>
+
+                                    </Border>
+
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="BorderBrush" TargetName="border" Value="#FF7EB4EA"></Setter>
+                                        </Trigger>
+                                        <Trigger Property="IsKeyboardFocused" Value="True">
+                                            <Setter Property="BorderBrush" TargetName="border" Value="#FF569DE5"></Setter>
+                                        </Trigger>
+                                        <DataTrigger Binding="{Binding Path=User.Password}" Value="">
+                                            <Setter Property="Visibility" TargetName="markText" Value="Visible"></Setter>
+                                        </DataTrigger>
+                                    </ControlTemplate.Triggers>
+
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </ResourceDictionary>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+        
         
     </Window.Resources>
 
@@ -136,7 +144,7 @@
             </Ellipse.Fill>
         </Ellipse>
 
-        <Grid>
+        <Grid Margin="35,0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="40"/>
                 <RowDefinition Height="1.8*"/>
@@ -185,7 +193,9 @@
                />
 
             <Button Grid.Row="6" Content="登录" Height="35" Style="{StaticResource NornalButtonStyle}"
-                    Command="{Binding LoginCommand}" CommandParameter="{Binding ElementName=win}"></Button>
+                    Command="{Binding LoginCommand}" CommandParameter="{Binding ElementName=win}" VerticalAlignment="Center"  >
+                
+            </Button>
 
 
             <TextBlock Grid.Row="7"  Foreground="Red" VerticalAlignment="Center" HorizontalAlignment="Center"
