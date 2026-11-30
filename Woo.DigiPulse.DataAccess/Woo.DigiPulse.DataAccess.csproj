@@ -10,6 +10,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Woo.DigiPulse.IDataAccess\Woo.DigiPulse.IDataAccess.csproj" />
     <ProjectReference Include="..\Woo.DigiPulse.Models\Woo.DigiPulse.Models.csproj" />
+    <ProjectReference Include="..\Woo.Persistent.Freesql.Domain\Woo.Persistent.Freesql.Domain.csproj" />
   </ItemGroup>
 
 </Project>

@@ -7,6 +7,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="FreeSql.Provider.PostgreSQL" Version="3.5.200" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\Woo.Persistent.Freesql.Domain\Woo.Persistent.Freesql.Domain.csproj" />
   </ItemGroup>
 

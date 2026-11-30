@@ -1,17 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using FreeSql.DataAnnotations;
+using Woo.Persistent.Freesql.Domain;
 
 namespace Woo.DigiPulse.Models
 {
     /// <summary>
-    /// 登录用户信息。
+    /// 登录用户信息，对应数据库中的一张表。
     /// 实现 <see cref="INotifyPropertyChanged"/>，以便 WPF 中 User.UserName / User.Password
     /// 等嵌套属性变化时，界面与 ViewModel 的命令状态能够同步刷新。
     /// </summary>
-    public class UserModel : INotifyPropertyChanged
+    public class UserModel : INotifyPropertyChanged, IPersistentFreeSqlObject
     {
+        /// <summary>
+        /// 主键，由数据库生成。
+        /// </summary>
+        [Column(IsPrimary = true, IsIdentity = true)]
+        public long Id { get; set; }
+
         private string _userName = "admin";
         private string _password = string.Empty;
         private string _realName = string.Empty;

@@ -1,10 +1,14 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Windows;
+using FreeSql;
 using Woo.DigiPulse.DataAccess;
 using Woo.DigiPulse.IDataAccess;
+using Woo.DigiPulse.Models;
 using Woo.DigiPulse.ViewModels;
 using Woo.DigiPulse.Views;
+using Woo.Persistent.Freesql.Domain;
+using Woo.Persistent.Freesql.Infrastructure;
 
 namespace Woo.Digpulse
 {
@@ -25,6 +29,10 @@ namespace Woo.Digpulse
             ConfigService(services);
             ServiceProvider = services.BuildServiceProvider();
             PgSqlConfig = ServiceProvider.GetRequiredService<PgSqlOptions>();
+
+            // 确保实体所在程序集已加载，并触发上下文初始化（开发环境扫描并创建不存在的表）
+            _ = typeof(UserModel);
+            ServiceProvider.GetRequiredService<IFreeSqlDbContext>();
 
             // 登录窗口是模态窗口，关闭时不能直接退出程序，所以先使用显式退出模式
             ShutdownMode = ShutdownMode.OnExplicitShutdown;
@@ -47,8 +55,17 @@ namespace Woo.Digpulse
 
         private void ConfigService(ServiceCollection services)
         {
-            // 配置（从 App.config 的 connectionStrings 读取）
-            services.AddSingleton(PgSqlOptions.Load());
+            // 配置（从 App.config 的 connectionStrings / appSettings 读取）
+            var pgSqlConfig = PgSqlOptions.Load();
+            services.AddSingleton(pgSqlConfig);
+
+            // FreeSql 上下文（数据访问层可直接注入 IFreeSqlDbContext）
+            services.AddFreeSqlDbContext(new FreeSqlOptions
+            {
+                ConnectionString = pgSqlConfig.ConnectionString,
+                DbType = DataType.PostgreSQL,
+                IsDevelopment = pgSqlConfig.IsDevelopment
+            });
 
             // 数据 / 服务层
             services.AddSingleton<ILoginService, DemoLoginService>();

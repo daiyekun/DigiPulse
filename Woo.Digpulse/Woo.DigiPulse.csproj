@@ -14,6 +14,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Woo.Digipulse.Views\Woo.DigiPulse.Views.csproj" />
+    <ProjectReference Include="..\Woo.DigiPulse.Models\Woo.DigiPulse.Models.csproj" />
+    <ProjectReference Include="..\Woo.Persistent.Freesql.Infrastructure\Woo.Persistent.Freesql.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
