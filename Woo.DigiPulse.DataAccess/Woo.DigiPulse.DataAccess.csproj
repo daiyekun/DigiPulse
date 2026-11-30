@@ -8,6 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Woo.DigiPulse.IDataAccess\Woo.DigiPulse.IDataAccess.csproj" />
     <ProjectReference Include="..\Woo.DigiPulse.Models\Woo.DigiPulse.Models.csproj" />
   </ItemGroup>
 

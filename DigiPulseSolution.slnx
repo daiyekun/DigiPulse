@@ -13,10 +13,15 @@
   </Folder>
   <Folder Name="/5.DataAccess/">
     <Project Path="Woo.DigiPulse.DataAccess/Woo.DigiPulse.DataAccess.csproj" />
+    <Project Path="Woo.DigiPulse.IDataAccess/Woo.DigiPulse.IDataAccess.csproj" Id="97b0cacb-5172-491a-88f3-c8c93690a2e2" />
   </Folder>
   <Folder Name="/6.基础设施/">
     <Project Path="Woo.DigiPulse.Assets/Woo.DigiPulse.Assets.csproj" />
     <Project Path="Woo.DigiPulse.Common/Woo.DigiPulse.Common.csproj" />
     <Project Path="Woo.DigiPulse.Components/Woo.DigiPulse.Components.csproj" />
+  </Folder>
+  <Folder Name="/Persistent/">
+    <Project Path="Woo.Persistent.Freesql.Domain/Woo.Persistent.Freesql.Domain.csproj" Id="704c9ea1-2f98-4981-b570-38c80bac76ce" />
+    <Project Path="Woo.Persistent.Freesql.Infrastructure/Woo.Persistent.Freesql.Infrastructure.csproj" Id="2cd971ba-492e-4c21-8f32-458717015d51" />
   </Folder>
 </Solution>

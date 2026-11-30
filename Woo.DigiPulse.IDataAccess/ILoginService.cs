@@ -2,7 +2,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Woo.DigiPulse.Models;
 
-namespace Woo.DigiPulse.DataAccess
+namespace Woo.DigiPulse.IDataAccess
 {
     /// <summary>
     /// 登录校验服务抽象。

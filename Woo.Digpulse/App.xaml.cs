@@ -2,6 +2,7 @@
 using System;
 using System.Windows;
 using Woo.DigiPulse.DataAccess;
+using Woo.DigiPulse.IDataAccess;
 using Woo.DigiPulse.ViewModels;
 using Woo.DigiPulse.Views;
 
@@ -14,6 +15,8 @@ namespace Woo.Digpulse
     {
         public static IServiceProvider ServiceProvider { get; private set; } = null!;
 
+        public PgSqlOptions PgSqlConfig { get; private set; } = null!;
+
         protected override  void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
@@ -21,6 +24,7 @@ namespace Woo.Digpulse
             var services = new ServiceCollection();
             ConfigService(services);
             ServiceProvider = services.BuildServiceProvider();
+            PgSqlConfig = ServiceProvider.GetRequiredService<PgSqlOptions>();
 
             // 登录窗口是模态窗口，关闭时不能直接退出程序，所以先使用显式退出模式
             ShutdownMode = ShutdownMode.OnExplicitShutdown;
@@ -43,6 +47,9 @@ namespace Woo.Digpulse
 
         private void ConfigService(ServiceCollection services)
         {
+            // 配置（从 App.config 的 connectionStrings 读取）
+            services.AddSingleton(PgSqlOptions.Load());
+
             // 数据 / 服务层
             services.AddSingleton<ILoginService, DemoLoginService>();
 

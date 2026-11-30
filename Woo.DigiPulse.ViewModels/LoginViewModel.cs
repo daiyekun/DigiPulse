@@ -3,7 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using System;
 using System.ComponentModel;
 using System.Threading.Tasks;
-using Woo.DigiPulse.DataAccess;
+using Woo.DigiPulse.IDataAccess;
 using Woo.DigiPulse.Models;
 
 namespace Woo.DigiPulse.ViewModels

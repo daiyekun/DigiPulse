@@ -1,6 +1,6 @@
 using Woo.DigiPulse.Models;
 
-namespace Woo.DigiPulse.DataAccess
+namespace Woo.DigiPulse.IDataAccess
 {
     /// <summary>
     /// 登录结果
