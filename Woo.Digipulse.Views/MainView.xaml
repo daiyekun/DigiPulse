@@ -3,10 +3,119 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:Woo.DigiPulse.Views"
+        xmlns:local="clr-namespace:Woo.DigiPulse.Views" 
+        xmlns:viewmodels="clr-namespace:Woo.DigiPulse.ViewModels;assembly=Woo.DigiPulse.ViewModels" d:DataContext="{d:DesignInstance Type=viewmodels:MainViewModel}"
         mc:Ignorable="d"
-        Title="MainView" Height="450" Width="800">
+        FontFamily="microsoft YaHei" FontSize="12" FontWeight="ExtraLight"
+        WindowStartupLocation="CenterScreen" Background="#f1f5fd"
+        Title="信息化技术通信平台" Height="800" Width="1400"
+       >
+    <WindowChrome.WindowChrome>
+        <WindowChrome GlassFrameThickness="-1"/>
+    </WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/Woo.DigiPulse.Assets;component/Styles/ButtonStyles.xaml"/>
+                <ResourceDictionary>
+                    
+                </ResourceDictionary>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
     <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="70"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        
+        <!--标题栏 begin-->
+        <Border BorderThickness="0,0,1,1" CornerRadius="0,0,60,0" Height="45" 
+                Grid.ColumnSpan="2" Grid.RowSpan="2"
+                HorizontalAlignment="Left" VerticalAlignment="Top">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#c2e0fa" Offset="0"/>
+                    <GradientStop Color="White" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <Border.BorderBrush>
+                <LinearGradientBrush StartPoint="0,1" EndPoint="1,0">
+                    <GradientStop Color="Transparent" Offset="0"/>
+                    <GradientStop Color="#3316a1ff" Offset="0.3"/>
+                    <GradientStop Color="#16a1ff" Offset="0.5"/>
+                    <GradientStop Color="#16a1ff" Offset="0.9"/>
+                    <GradientStop Color="Transparent" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.BorderBrush>
+            <StackPanel Orientation="Horizontal">
+                <Image Source="/Woo.DigiPulse.Assets;component/Images/logo.png" VerticalAlignment="Top" Margin="10">
+                    <Image.Effect>
+                        <DropShadowEffect Color="Gray" Direction="0" ShadowDepth="0" BlurRadius="10" Opacity="0.2"/>
+                    </Image.Effect>
+                </Image>
+                <TextBlock Text="智能化  |   信息化技术通信平台"
+                           Grid.Column="1"  VerticalAlignment="Center" FontSize="16" Margin="5,0,40,0"
+                           FontFamily="YouYuan" SnapsToDevicePixels="True">
+                    <TextBlock.Foreground>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#16a1ff" Offset="0"/>
+                            <GradientStop Color="Goldenrod" Offset="0.75"/>
+                            <GradientStop Color="#16a1ff" Offset="1"/>
+                        </LinearGradientBrush>
+                    </TextBlock.Foreground>
+                    <TextBlock.Effect>
+                        <DropShadowEffect Color="Gray" Direction="0" ShadowDepth="0" BlurRadius="1" Opacity="0.7"/>
+                    </TextBlock.Effect>
+                    <TextBlock.LayoutTransform>
+                        <ScaleTransform ScaleX="1.6" ScaleY="1.6"/>
+                    </TextBlock.LayoutTransform>
+                </TextBlock>
+            </StackPanel>
+        </Border>
+        <!--标题栏 end-->
+        
+        <!--窗口操作按钮 begin-->
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Right"
+                   Grid.Column="1" Margin="0,0,5,0" Background="Transparent"  WindowChrome.IsHitTestVisibleInChrome="True">
+            <Button Content="&#xe610;" Style="{StaticResource WindowControlButtonStyle}" FontFamily="{StaticResource Iconfont}"
+                    Height="30" Width="40" Foreground="#555" Margin="20,0,0,0"/>
+            <Button Content="&#xe60f;" Style="{StaticResource WindowControlButtonStyle}"  FontFamily="{StaticResource Iconfont}"
+                   Height="30" Width="40"  Foreground="#555" />
+            <Button Content="&#xe611;" Style="{StaticResource WindowControlButtonStyle}" FontFamily="{StaticResource Iconfont}"
+                   Height="30" Width="40"  Foreground="#555" Click="Button_Click" />
+
+        </StackPanel>
+
+        <!--窗口操作按钮 end-->
+
+        <!--背景显示区域 begin-->
+        <Grid Grid.Row="1" Grid.ColumnSpan="2">
+            <Grid>
+                <Grid.Background>
+                    <VisualBrush Viewport="0,0,100,60" ViewportUnits="Absolute" TileMode="Tile">
+                        <VisualBrush.Visual>
+                            <Path Data="M18 60,0 30,18 0 50,0 69,30 50,60M69,30 100,30" Stroke="#44FF6E10" StrokeThickness="1"/>
+                        </VisualBrush.Visual>
+                    </VisualBrush>
+                </Grid.Background>
+                <Grid.OpacityMask>
+                    <RadialGradientBrush>
+                        <GradientStop Color="Transparent" Offset="1" />
+                        <GradientStop Color="Black" Offset="0.3" />
+                    </RadialGradientBrush>
+                </Grid.OpacityMask>
+                <!--背景显示区域 end-->
+                
+                <!--页面显示区域-->
+                <ContentControl Content="{Binding ViewContent}" Margin="0,5"/>
+            </Grid>
+        </Grid>
         
     </Grid>
 </Window>

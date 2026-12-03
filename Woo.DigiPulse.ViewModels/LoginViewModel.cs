@@ -10,15 +10,17 @@ namespace Woo.DigiPulse.ViewModels
 {
     /// <summary>
     /// 登录界面 ViewModel。
-    /// 依赖 <see cref="ILoginService"/>，由 IOC 容器注入。
+    /// 依赖 <see cref="ILoginService"/> 与 <see cref="MainViewModel"/>，由 IOC 容器注入。
     /// </summary>
     public partial class LoginViewModel : ObservableObject
     {
         private readonly ILoginService _loginService;
+        private readonly MainViewModel _mainViewModel;
 
-        public LoginViewModel(ILoginService loginService)
+        public LoginViewModel(ILoginService loginService, MainViewModel mainViewModel)
         {
             _loginService = loginService ?? throw new ArgumentNullException(nameof(loginService));
+            _mainViewModel = mainViewModel ?? throw new ArgumentNullException(nameof(mainViewModel));
 
             // User 为嵌套对象，需要单独订阅其属性变化，用于刷新登录按钮的可用状态
             User.PropertyChanged += User_PropertyChanged;
@@ -69,6 +71,10 @@ namespace Woo.DigiPulse.ViewModels
                 if (result.Success)
                 {
                     FailedMsg = string.Empty;
+
+                    // 登录成功后先写入主窗口 ViewModel 的全局用户信息，再通知视图关闭登录窗口
+                    _mainViewModel.GlobalUserInfo = result.User ?? User;
+
                     LoginSucceeded?.Invoke(this, EventArgs.Empty);
                 }
                 else

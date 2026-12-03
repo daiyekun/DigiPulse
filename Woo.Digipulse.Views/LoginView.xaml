@@ -10,6 +10,7 @@
         ResizeMode="NoResize" Background="Transparent" WindowStartupLocation="CenterScreen"
         FontFamily="Microsoft YaHei UI,Segoe UI" UseLayoutRounding="True"
         TextOptions.TextFormattingMode="Display" Loaded="Window_Loaded">
+    
     <WindowChrome.WindowChrome>
         <WindowChrome GlassFrameThickness="0" CornerRadius="20" ResizeBorderThickness="0" CaptionHeight="0"
                       UseAeroCaptionButtons="False" />

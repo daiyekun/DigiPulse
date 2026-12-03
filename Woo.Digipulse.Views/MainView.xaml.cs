@@ -15,5 +15,10 @@ namespace Woo.DigiPulse.Views
             _viewModel= mainViewModel ?? throw new ArgumentNullException(nameof(mainViewModel));
             DataContext = _viewModel;
         }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }
