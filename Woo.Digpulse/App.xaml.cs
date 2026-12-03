@@ -34,6 +34,12 @@ namespace Woo.Digpulse
             _ = typeof(UserModel);
             ServiceProvider.GetRequiredService<IFreeSqlDbContext>();
 
+            // 开发环境补入内置账号；生产环境不写入任何初始数据
+            if (PgSqlConfig.IsDevelopment)
+            {
+                ServiceProvider.GetRequiredService<DemoDataInitializer>().Initialize();
+            }
+
             // 登录窗口是模态窗口，关闭时不能直接退出程序，所以先使用显式退出模式
             ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
@@ -69,9 +75,11 @@ namespace Woo.Digpulse
 
             // 数据 / 服务层
             services.AddSingleton<ILoginService, DemoLoginService>();
+            services.AddSingleton<DemoDataInitializer>();
 
             // ViewModel 层
             services.AddTransient<LoginViewModel>();
+            services.AddSingleton<MainViewModel>();
 
             // View 层
             services.AddTransient<LoginView>();

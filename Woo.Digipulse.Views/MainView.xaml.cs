@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using Woo.DigiPulse.ViewModels;
 
 namespace Woo.DigiPulse.Views
 {
@@ -7,9 +8,12 @@ namespace Woo.DigiPulse.Views
     /// </summary>
     public partial class MainView : Window
     {
-        public MainView()
+        private readonly MainViewModel _viewModel;
+        public MainView(MainViewModel mainViewModel)
         {
             InitializeComponent();
+            _viewModel= mainViewModel ?? throw new ArgumentNullException(nameof(mainViewModel));
+            DataContext = _viewModel;
         }
     }
 }

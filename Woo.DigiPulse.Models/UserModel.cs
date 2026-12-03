@@ -18,6 +18,12 @@ namespace Woo.DigiPulse.Models
         [Column(IsPrimary = true, IsIdentity = true)]
         public long Id { get; set; }
 
+        /// <summary>
+        /// 密码哈希（PBKDF2），映射到数据库；界面不直接绑定该字段。
+        /// </summary>
+        [Column(StringLength = 256)]
+        public string PasswordHash { get; set; } = string.Empty;
+
         private string _userName = "admin";
         private string _password = string.Empty;
         private string _realName = string.Empty;
@@ -39,8 +45,9 @@ namespace Woo.DigiPulse.Models
         }
 
         /// <summary>
-        /// 密码（明文只存在于内存中，界面使用 PasswordBox 绑定）
+        /// 密码明文，仅用于界面输入，不持久化到数据库。
         /// </summary>
+        [Column(IsIgnore = true)]
         public string Password
         {
             get => _password;

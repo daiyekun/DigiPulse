@@ -27,24 +27,16 @@ namespace Woo.Persistent.Freesql.Infrastructure
 
             if (options.IsDevelopment)
             {
-                CreateMissingTables();
+                SyncEntityStructures();
             }
         }
 
-        private void CreateMissingTables()
+        private void SyncEntityStructures()
         {
             foreach (var entityType in GetPersistentEntityTypes())
             {
-                var tableName = FreeSql.CodeFirst.GetTableByEntity(entityType)?.DbName;
-                if (string.IsNullOrWhiteSpace(tableName))
-                {
-                    continue;
-                }
-
-                if (!FreeSql.DbFirst.ExistsTable(tableName, true))
-                {
-                    FreeSql.CodeFirst.SyncStructure(entityType);
-                }
+                // 表不存在时创建；表已存在时补齐新增字段。FreeSql 不会删除已有列。
+                FreeSql.CodeFirst.SyncStructure(entityType);
             }
         }
 
@@ -66,7 +58,7 @@ namespace Woo.Persistent.Freesql.Infrastructure
                 }
                 catch (ReflectionTypeLoadException ex)
                 {
-                    types = ex.Types.Where(t => t is not null).Cast<Type>().ToArray();
+                    types = [.. ex.Types.Where(t => t is not null).Cast<Type>()];
                 }
                 catch
                 {

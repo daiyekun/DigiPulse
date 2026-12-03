@@ -1,14 +1,14 @@
-using System;
 using System.Threading;
 using System.Threading.Tasks;
 using Woo.DigiPulse.IDataAccess;
 using Woo.DigiPulse.Models;
+using Woo.Persistent.Freesql.Domain;
 
 namespace Woo.DigiPulse.DataAccess
 {
     /// <summary>
-    /// 演示用的本地登录实现（后续替换为真实接口 / 数据库实现）。
-    /// 内置账号：admin，密码：123456
+    /// 基于 FreeSql 的数据库登录校验实现。
+    /// 内置初始账号：admin，密码：123456（仅开发环境由 DemoDataInitializer 插入）。
     /// </summary>
     public sealed class DemoLoginService : ILoginService
     {
@@ -22,6 +22,13 @@ namespace Woo.DigiPulse.DataAccess
         /// </summary>
         public const string DemoPassword = "123456";
 
+        private readonly IFreeSqlDbContext _dbContext;
+
+        public DemoLoginService(IFreeSqlDbContext dbContext)
+        {
+            _dbContext = dbContext ?? throw new System.ArgumentNullException(nameof(dbContext));
+        }
+
         /// <inheritdoc/>
         public async Task<LoginResult> LoginAsync(UserModel user, CancellationToken cancellationToken = default)
         {
@@ -30,23 +37,26 @@ namespace Woo.DigiPulse.DataAccess
                 return LoginResult.Fail("登录信息为空");
             }
 
-            // 模拟网络 / 数据库耗时
-            await Task.Delay(300, cancellationToken);
-
             if (string.IsNullOrWhiteSpace(user.UserName) || string.IsNullOrWhiteSpace(user.Password))
             {
                 return LoginResult.Fail("请输入账号和密码");
             }
 
-            bool userNameMatched = string.Equals(user.UserName, DemoUserName, StringComparison.OrdinalIgnoreCase);
-            bool passwordMatched = string.Equals(user.Password, DemoPassword, StringComparison.Ordinal);
-            if (!userNameMatched || !passwordMatched)
+            var userName = user.UserName.Trim();
+            var dbUser = await _dbContext.FreeSql.Select<UserModel>()
+                .Where(u => u.UserName == userName)
+                .FirstAsync(cancellationToken);
+
+            if (dbUser is null || !PasswordHasher.Verify(user.Password, dbUser.PasswordHash))
             {
                 return LoginResult.Fail("账号或密码错误");
             }
 
-            user.RealName = string.IsNullOrWhiteSpace(user.RealName) ? "管理员" : user.RealName;
-            user.EmployNum = string.IsNullOrWhiteSpace(user.EmployNum) ? "0001" : user.EmployNum;
+            user.Id = dbUser.Id;
+            user.RealName = dbUser.RealName;
+            user.EmployNum = dbUser.EmployNum;
+            user.PhoneNumber = dbUser.PhoneNumber;
+
             return LoginResult.Ok(user);
         }
     }
