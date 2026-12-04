@@ -1,35 +1,41 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq.Expressions;
+using System.Reflection;
 using System.Text;
 using Woo.DigiPulse.Models;
 
 namespace Woo.DigiPulse.ViewModels
 {
-    public partial class MainViewModel : ObservableObject
+    public partial class MainViewModel : ViewModelBase
     {
         [ObservableProperty]
         public UserModel _globalUserInfo = new();
 
+        private object _viewContent;
+        public object ViewContent
+        {
+            get => _viewContent;
+            set => SetProperty(ref _viewContent, value);
+        }
+
         public List<MenuModel> Menus { get; set; }
 
-       public MainViewModel()
+        public RelayCommand<object> SwitchPageCommand { get; set; }
+
+        public MainViewModel()
         {
-            Menus =
+            if (!IsDesignMode) { 
+                Menus =
             [
                 new MenuModel
                 {
                     IsSelected=true,
                     MenuText="监控",
-                    MenuIcon="\ue639",
-                    TargetView = "MonitorPage"
-
-                },
-                new MenuModel
-                {
-                    IsSelected = true,
-                    MenuText = "监控",
-                    MenuIcon = "\ue639",
+                    MenuIcon="\ue64e",
                     TargetView = "MonitorPage"
 
                 },
@@ -37,15 +43,23 @@ namespace Woo.DigiPulse.ViewModels
                 {
                     IsSelected = true,
                     MenuText = "趋势",
-                    MenuIcon = "\ue639",
+                    MenuIcon = "\ue60c",
                     TargetView = "TrendPage"
+
+                },
+                 new MenuModel
+                {
+                    IsSelected = true,
+                    MenuText = "报警",
+                    MenuIcon = "\ue655",
+                    TargetView = "AlarmPage"
 
                 },
                 new MenuModel
                 {
                     IsSelected = true,
                     MenuText = "报表",
-                    MenuIcon = "\ue639",
+                    MenuIcon = "\ue663",
                     TargetView = "ReportPage"
 
                 },
@@ -53,11 +67,26 @@ namespace Woo.DigiPulse.ViewModels
                 {
                     IsSelected = true,
                     MenuText = "配置",
-                    MenuIcon = "\ue639",
+                    MenuIcon = "\ue612",
                     TargetView = "SettingsPage"
 
                 },
             ];
+
+            SwitchPage(Menus[0]);//默认显示第1个页面
+            SwitchPageCommand = new RelayCommand<object>(SwitchPage);
+          }
+
+        }
+
+        private void SwitchPage(object obj)
+        {
+            var model = obj as MenuModel;
+            if (model != null)
+            {
+              var type=Assembly.Load("Woo.DigiPulse.Views").GetType($"Woo.DigiPulse.Views.{model.TargetView}")!;
+              
+            }
         }
 
     }
