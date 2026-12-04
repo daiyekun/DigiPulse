@@ -33,6 +33,7 @@ namespace Woo.DigiPulse.ViewModels
             [
                 new MenuModel
                 {
+                    UnKey=0,
                     IsSelected=true,
                     MenuText="监控",
                     MenuIcon="\ue64e",
@@ -41,6 +42,7 @@ namespace Woo.DigiPulse.ViewModels
                 },
                 new MenuModel
                 {
+                    UnKey=1,
                     IsSelected = false,
                     MenuText = "趋势",
                     MenuIcon = "\ue60c",
@@ -49,6 +51,7 @@ namespace Woo.DigiPulse.ViewModels
                 },
                  new MenuModel
                 {
+                     UnKey=2,
                     IsSelected = false,
                     MenuText = "报警",
                     MenuIcon = "\ue655",
@@ -57,6 +60,7 @@ namespace Woo.DigiPulse.ViewModels
                 },
                 new MenuModel
                 {
+                    UnKey=3,
                     IsSelected = false,
                     MenuText = "报表",
                     MenuIcon = "\ue663",
@@ -65,6 +69,7 @@ namespace Woo.DigiPulse.ViewModels
                 },
                 new MenuModel
                 {
+                    UnKey=4,
                     IsSelected = false,
                     MenuText = "配置",
                     MenuIcon = "\ue612",

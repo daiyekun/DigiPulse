@@ -13,5 +13,6 @@ namespace Woo.DigiPulse.Models
         public string MenuText { get; set; }
         public string TargetView { get; set; }
         public string MenuIcon { get; set; }
+        public int UnKey { get; set; }
     }
 }
