@@ -41,7 +41,7 @@ namespace Woo.DigiPulse.ViewModels
                 },
                 new MenuModel
                 {
-                    IsSelected = true,
+                    IsSelected = false,
                     MenuText = "趋势",
                     MenuIcon = "\ue60c",
                     TargetView = "TrendPage"
@@ -49,7 +49,7 @@ namespace Woo.DigiPulse.ViewModels
                 },
                  new MenuModel
                 {
-                    IsSelected = true,
+                    IsSelected = false,
                     MenuText = "报警",
                     MenuIcon = "\ue655",
                     TargetView = "AlarmPage"
@@ -57,7 +57,7 @@ namespace Woo.DigiPulse.ViewModels
                 },
                 new MenuModel
                 {
-                    IsSelected = true,
+                    IsSelected = false,
                     MenuText = "报表",
                     MenuIcon = "\ue663",
                     TargetView = "ReportPage"
@@ -65,7 +65,7 @@ namespace Woo.DigiPulse.ViewModels
                 },
                 new MenuModel
                 {
-                    IsSelected = true,
+                    IsSelected = false,
                     MenuText = "配置",
                     MenuIcon = "\ue612",
                     TargetView = "SettingsPage"
@@ -84,8 +84,8 @@ namespace Woo.DigiPulse.ViewModels
             var model = obj as MenuModel;
             if (model != null)
             {
-              var type=Assembly.Load("Woo.DigiPulse.Views").GetType($"Woo.DigiPulse.Views.{model.TargetView}")!;
-              
+              var type=Assembly.Load("Woo.DigiPulse.Views").GetType($"Woo.DigiPulse.Views.Pages.{model.TargetView}")!;
+              ViewContent = Activator.CreateInstance(type)!;
             }
         }
 

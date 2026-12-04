@@ -34,7 +34,7 @@
                                                        HorizontalAlignment="Center"
                                                        FontFamily="{StaticResource Iconfont}" FontSize="28" Margin="0,8,0,0"
                                                        Foreground="#66000000" Name="icon" Opacity="0.7"></TextBlock>
-                                            <TextBlock Text="{Binding MenuHeader}" Grid.Row="1" VerticalAlignment="Center"
+                                            <TextBlock Text="{Binding MenuText}" Grid.Row="1" VerticalAlignment="Center"
                                                        HorizontalAlignment="Center" Foreground="#99000000" Name="header" FontSize="12">
                                                 
                                             </TextBlock>
@@ -42,7 +42,7 @@
                                     </Border>
                                     <ControlTemplate.Triggers>
                                         <Trigger Property="IsChecked" Value="True">
-                                            <Setter Property="Background" Value="#2216a1ff"/>
+                                            <Setter Property="Background" Value="#3316a1ff" TargetName="root"/>
                                             <Setter Property="BorderBrush" Value="#4416a1ff" />
                                             <Setter Property="Foreground" TargetName="icon" Value="Orange" />
                                         </Trigger>
